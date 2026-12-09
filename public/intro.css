@@ -1,0 +1,100 @@
+/* RAYS PROTECTOR INTRO - standalone overlay */
+#rays-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #f7f5ff;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(111, 55, 190, .22), transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(42, 87, 180, .13), transparent 45%),
+    #070710;
+  font-family: inherit;
+  overflow: hidden;
+  transition: opacity .65s ease, visibility .65s ease;
+}
+#rays-intro.rays-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#rays-intro::before,
+#rays-intro::after {
+  content: "";
+  position: absolute;
+  width: 42vmax;
+  height: 42vmax;
+  border: 1px solid rgba(174, 133, 255, .12);
+  border-radius: 50%;
+  animation: rays-orbit 18s linear infinite;
+}
+#rays-intro::after {
+  width: 58vmax;
+  height: 58vmax;
+  animation-direction: reverse;
+  animation-duration: 27s;
+  border-color: rgba(99, 150, 255, .09);
+}
+.rays-intro-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 560px);
+  text-align: center;
+  padding: clamp(28px, 6vw, 54px);
+  border: 1px solid rgba(190, 160, 255, .2);
+  border-radius: 24px;
+  background: rgba(17, 15, 31, .76);
+  box-shadow: 0 24px 90px rgba(0, 0, 0, .48), 0 0 55px rgba(125, 75, 220, .12);
+  backdrop-filter: blur(18px);
+}
+.rays-intro-kicker {
+  margin: 0 0 16px;
+  color: #bba2ff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .34em;
+}
+.rays-intro-title {
+  margin: 0;
+  font-size: clamp(30px, 7vw, 54px);
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: .045em;
+  text-shadow: 0 0 28px rgba(163, 117, 255, .42);
+}
+.rays-intro-subtitle {
+  margin: 17px 0 30px;
+  color: #aaa6bd;
+  font-size: 13px;
+  letter-spacing: .16em;
+}
+#rays-enter {
+  width: min(100%, 270px);
+  min-height: 52px;
+  border: 0;
+  border-radius: 12px;
+  color: white;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .2em;
+  cursor: pointer;
+  background: linear-gradient(110deg, #7142ce, #4c6de2);
+  box-shadow: 0 9px 30px rgba(100, 76, 220, .3);
+  transition: transform .2s ease, filter .2s ease;
+}
+#rays-enter:hover { transform: translateY(-2px); filter: brightness(1.13); }
+#rays-enter:focus-visible { outline: 3px solid #c9b5ff; outline-offset: 4px; }
+.rays-intro-foot {
+  margin: 18px 0 0;
+  color: #77738b;
+  font-size: 10px;
+  letter-spacing: .2em;
+}
+@keyframes rays-orbit { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  #rays-intro::before, #rays-intro::after { animation: none; }
+  #rays-intro { transition: none; }
+}
