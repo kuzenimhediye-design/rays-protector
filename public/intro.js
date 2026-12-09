@@ -3,7 +3,7 @@
  * Easy music settings: edit the two constants below.
  * Use a direct audio file URL (for example an .mp3 file you own/have permission to use).
  */
-const INTRO_MUSIC_URL = ""; // Paste your audio file URL here. Leave empty for no music.
+const INTRO_MUSIC_URL = "/intro.mp3";
 const INTRO_MUSIC_VOLUME = 0.25; // 0.0 to 1.0
 
 (() => {
