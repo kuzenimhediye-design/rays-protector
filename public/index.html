@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020702">
+  <title>RAYS PROTECTOR</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="menu-mark">☰</div>
+    <div class="top-name">RAYS PROTECTOR</div>
+    <span class="lock">🔒</span>
+  </div>
+
+  <main class="panel">
+    <img class="banner" src="/rays-banner.png" alt="RAYS banner">
+    <h1>RAYS PROTECTOR <span>🔒</span></h1>
+    <p class="hint">Kendi Lua dosyanı yükle veya kodunu yapıştır.</p>
+
+    <label class="admin-label" for="adminKey">YÖNETİCİ ANAHTARI</label>
+    <input id="adminKey" type="password" autocomplete="current-password" placeholder="Railway ADMIN_KEY değerini gir">
+
+    <label class="sr-only" for="source">Lua script</label>
+    <textarea id="source" placeholder="Paste your Lua script here..."></textarea>
+
+    <div class="file-row">
+      <label class="file-button" for="scriptFile">DOSYA SEÇ</label>
+      <input id="scriptFile" type="file" accept=".lua,.txt,text/plain">
+      <span id="fileName">Henüz dosya seçilmedi</span>
+    </div>
+
+
+    <button id="generate">GENERATE LOADSTRING</button>
+    <div id="status" role="status" aria-live="polite"></div>
+
+    <section id="result" class="result hidden">
+      <h2>LOADSTRING HAZIR</h2>
+      <textarea id="output" readonly></textarea>
+      <div class="result-actions">
+        <button id="copy" class="secondary">KOPYALA</button>
+        <a id="rawLink" class="secondary link-button" href="#" target="_blank" rel="noopener">RAW DOSYAYI AÇ</a>
+      </div>
+      <p class="small">Bu bağlantıya sahip olan herkes dosya içeriğini görebilir. Gizli tutmak istiyorsan paylaşma.</p>
+    </section>
+    <footer>RAYS • GREEN EDITION</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
