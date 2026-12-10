@@ -101,7 +101,8 @@ app.post('/api/obfuscate', obfuscateUpload.single('scriptFile'), async (req, res
       return res.status(400).json({ error: 'LuaU kodu boş olamaz ve 1 MB sınırını aşamaz.' });
     }
     const preset = String(req.body.preset || 'Medium');
-    const { output, stats } = await obfuscate(source, preset);
+    const engine = String(req.body.engine || 'prometheus');
+    const { output, stats } = await obfuscate(source, preset, engine);
     res.json({ output, stats });
   } catch (err) {
     res.status(400).json({ error: err.message || 'Obfuscate hatası.' });
