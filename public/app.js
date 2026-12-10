@@ -1,75 +1,15 @@
-const source = document.getElementById("source");
-const adminKey = document.getElementById("adminKey");
-const fileInput = document.getElementById("scriptFile");
-const fileName = document.getElementById("fileName");
-const generate = document.getElementById("generate");
-const statusBox = document.getElementById("status");
-const result = document.getElementById("result");
-const output = document.getElementById("output");
-const copy = document.getElementById("copy");
-const rawLink = document.getElementById("rawLink");
-
-fileInput.addEventListener("change", () => {
-  const file = fileInput.files && fileInput.files[0];
-  fileName.textContent = file ? file.name : "Henüz dosya seçilmedi";
-  if (file) source.value = "";
-});
-
-source.addEventListener("input", () => {
-  if (source.value.trim()) {
-    fileInput.value = "";
-    fileName.textContent = "Metin kutusundaki kod kullanılacak";
-  }
-});
-
-generate.addEventListener("click", async () => {
-  const file = fileInput.files && fileInput.files[0];
-  const text = source.value.trim();
-  if (!file && !text) {
-    statusBox.textContent = "Önce bir .lua/.txt dosyası seç veya kod yapıştır.";
-    return;
-  }
-  if (file && file.size > 1024 * 1024) {
-    statusBox.textContent = "Dosya 1 MB sınırını aşıyor.";
-    return;
-  }
-
-  const form = new FormData();
-  if (file) form.append("scriptFile", file);
-  else form.append("source", source.value);
-
-  generate.disabled = true;
-  generate.textContent = "YÜKLENİYOR...";
-  statusBox.textContent = "";
-  result.classList.add("hidden");
-
-  try {
-    const response = await fetch("/api/upload", {
-      method:"POST",
-      headers:{ "x-admin-key": adminKey.value },
-      body:form
-    });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Yükleme başarısız.");
-    output.value = data.loadstring;
-    rawLink.href = data.rawUrl;
-    result.classList.remove("hidden");
-    statusBox.textContent = `Başarılı! Dosya ID: ${data.id}`;
-  } catch (err) {
-    statusBox.textContent = err.message || "Bir hata oluştu.";
-  } finally {
-    generate.disabled = false;
-    generate.textContent = "GENERATE LOADSTRING";
-  }
-});
-
-copy.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(output.value);
-    copy.textContent = "KOPYALANDI ✓";
-    setTimeout(() => copy.textContent = "KOPYALA", 1600);
-  } catch {
-    output.select();
-    statusBox.textContent = "Metni seçtim; kopyalamak için uzun basıp Kopyala'ya dokun.";
-  }
-});
+// RAYS PROTECTOR UI. Existing upload/Loadstring flow remains available.
+const source=document.getElementById("source"),adminKey=document.getElementById("adminKey"),fileInput=document.getElementById("scriptFile"),fileName=document.getElementById("fileName"),generate=document.getElementById("generate"),statusBox=document.getElementById("status"),result=document.getElementById("result"),output=document.getElementById("output"),copy=document.getElementById("copy"),rawLink=document.getElementById("rawLink");
+const menuToggle=document.getElementById("menuToggle"),sidebar=document.getElementById("sidebar"),navItems=document.querySelectorAll(".nav-item"),homeView=document.getElementById("homeView"),obfuscateView=document.getElementById("obfuscateView");
+function setView(view){const obf=view==="obfuscate";homeView.classList.toggle("active",!obf);obfuscateView.classList.toggle("active",obf);navItems.forEach(item=>item.classList.toggle("active",item.dataset.view===view));document.body.classList.remove("menu-open");menuToggle.setAttribute("aria-expanded","false")}
+navItems.forEach(item=>item.addEventListener("click",()=>setView(item.dataset.view)));
+menuToggle.addEventListener("click",()=>{const open=document.body.classList.toggle("menu-open");menuToggle.setAttribute("aria-expanded",String(open))});
+document.addEventListener("click",event=>{if(innerWidth<=760&&document.body.classList.contains("menu-open")&&!sidebar.contains(event.target)&&!menuToggle.contains(event.target)){document.body.classList.remove("menu-open");menuToggle.setAttribute("aria-expanded","false")}});
+fileInput.addEventListener("change",()=>{const file=fileInput.files&&fileInput.files[0];fileName.textContent=file?file.name:"Henüz dosya seçilmedi";if(file)source.value=""});
+source.addEventListener("input",()=>{if(source.value.trim()){fileInput.value="";fileName.textContent="Metin kutusundaki kod kullanılacak"}});
+generate.addEventListener("click",async()=>{const file=fileInput.files&&fileInput.files[0],text=source.value.trim();if(!file&&!text){statusBox.textContent="Önce bir .lua/.txt dosyası seç veya kod yapıştır.";return}if(file&&file.size>1024*1024){statusBox.textContent="Dosya 1 MB sınırını aşıyor.";return}const form=new FormData();if(file)form.append("scriptFile",file);else form.append("source",source.value);generate.disabled=true;generate.textContent="YÜKLENİYOR...";statusBox.textContent="";result.classList.add("hidden");try{const response=await fetch("/api/upload",{method:"POST",headers:{"x-admin-key":adminKey.value},body:form});const data=await response.json();if(!response.ok)throw new Error(data.error||"Yükleme başarısız.");output.value=data.loadstring;rawLink.href=data.rawUrl;result.classList.remove("hidden");statusBox.textContent=`Başarılı! Dosya ID: ${data.id}`}catch(err){statusBox.textContent=err.message||"Bir hata oluştu."}finally{generate.disabled=false;generate.innerHTML='<span>GENERATE LOADSTRING</span><span class="button-arrow">↗</span>'}});
+copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(output.value);copy.textContent="KOPYALANDI ✓";setTimeout(()=>copy.textContent="KOPYALA",1600)}catch{output.select();statusBox.textContent="Metni seçtim; kopyalamak için uzun basıp Kopyala'ya dokun."}});
+const obfSource=document.getElementById("obfSource"),obfRun=document.getElementById("obfRun"),obfStatus=document.getElementById("obfStatus"),obfResult=document.getElementById("obfResult"),obfOutput=document.getElementById("obfOutput"),obfCopy=document.getElementById("obfCopy"),obfStats=document.getElementById("obfStats");
+obfRun.addEventListener("click",async()=>{const code=obfSource.value;if(!code.trim()){obfStatus.textContent="Önce Lua kodunu yapıştır.";return}if(new TextEncoder().encode(code).length>1024*1024){obfStatus.textContent="Kod 1 MB sınırını aşıyor.";return}obfRun.disabled=true;obfRun.textContent="PROCESSING...";obfStatus.textContent="";obfResult.classList.add("hidden");try{const response=await fetch("/api/obfuscate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({source:code})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Obfuscate işlemi başarısız.");obfOutput.value=data.output||"";const stats=data.stats||{};obfStats.replaceChildren();[["Input",stats.originalBytes,"bytes"],["Output",stats.outputBytes,"bytes"],["Renamed locals",stats.renamedLocals,""]].forEach(([label,value,unit])=>{if(value===undefined)return;const pill=document.createElement("span");pill.className="stat-pill";pill.textContent=`${label}: ${value}${unit?" "+unit:""}`;obfStats.appendChild(pill)});obfResult.classList.remove("hidden");obfStatus.textContent="İşlem tamamlandı."}catch(err){obfStatus.textContent=err.message||"Bir hata oluştu."}finally{obfRun.disabled=false;obfRun.innerHTML='<span>OBFUSCATE CODE</span><span class="button-arrow">✦</span>'}});
+obfCopy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(obfOutput.value);obfCopy.textContent="KOPYALANDI ✓";setTimeout(()=>obfCopy.textContent="ÇIKTIYI KOPYALA",1600)}catch{obfOutput.select();obfStatus.textContent="Çıktıyı seçtim; kopyalamak için uzun basıp Kopyala'ya dokun."}});
+  
