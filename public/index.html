@@ -43,12 +43,17 @@
         </section>
       </section>
       <section class="view" id="obfuscateView">
-        <div class="page-heading"><span class="eyebrow">PROMETHEUS ENGINE • ROBLOX LUAU</span><h1>LuaU <span>Obfuscate</span></h1><p>.lua dosyanı yükle veya kodunu yapıştır; dönüştürülmüş dosyanı indir.</p></div>
+        <div class="page-heading"><span class="eyebrow">DUAL ENGINE • ROBLOX LUAU</span><h1>LuaU <span>Obfuscate</span></h1><p>.lua dosyanı yükle veya kodunu yapıştır; dönüştürülmüş dosyanı indir.</p></div>
         <section class="panel obf-panel">
           <label class="field-label" for="obfSource">LUAU SOURCE (İSTEĞE BAĞLI)</label>
           <textarea id="obfSource" class="code-area" placeholder="Roblox Luau kodunu buraya yapıştır veya aşağıdan .lua dosyası seç..."></textarea>
           <div class="file-row"><label class="file-button" for="obfFile">.LUA DOSYASI SEÇ</label><input id="obfFile" type="file" accept=".lua,text/plain"><span id="obfFileName">Henüz .lua dosyası seçilmedi</span></div>
-          <label class="field-label" for="obfPreset">KORUMA PROFİLİ</label>
+          <label class="field-label" for="obfEngine">OBFUSCATION MOTORU</label>
+          <select id="obfEngine" style="width:100%;padding:12px;margin:8px 0 16px;background:#100b1b;color:#fff;border:1px solid #49336a;border-radius:8px">
+            <option value="prometheus">Prometheus Obfuscate</option>
+            <option value="mjolnir">Mjolnir Obfuscate (deneysel)</option>
+          </select>
+          <label class="field-label" for="obfPreset">PROMETHEUS KORUMA PROFİLİ</label>
           <select id="obfPreset" style="width:100%;padding:12px;margin:8px 0 16px;background:#100b1b;color:#fff;border:1px solid #49336a;border-radius:8px">
             <option value="Medium">Medium — dengeli (önerilen)</option>
             <option value="Strong">Strong — daha ağır dönüşüm</option>
@@ -62,8 +67,8 @@
             <div class="result-actions"><button id="obfCopy" class="secondary" type="button">ÇIKTIYI KOPYALA</button><button id="obfDownload" class="secondary" type="button">.LUA DOSYASINI İNDİR ↓</button></div>
           </section>
         </section>
-        <p class="notice">Strong profili daha fazla çalışma zamanı yükü oluşturabilir. Prometheus'un Roblox Luau desteği gelişmekte olduğundan çıktıyı kullanmadan önce Roblox ortamında test et. Obfuscation tam gizlilik veya kırılamaz koruma garantisi vermez.</p>
-        <p class="small">Obfuscation engine: <a href="https://github.com/prometheus-lua/Prometheus" target="_blank" rel="noopener">Prometheus by Elias Oelschner</a>.</p>
+        <p class="notice">Seçtiğin motorun çıktısını Roblox ortamında test et. Mjolnir seçeneği deneysel olarak sunulur; motorun kendi deposundaki Luau uyumluluk uyarısı nedeniyle her scriptin çalışacağı garanti edilmez. Obfuscation tam gizlilik veya kırılamaz koruma garantisi vermez.</p>
+        <p class="small">Engines: <a href="https://github.com/prometheus-lua/Prometheus" target="_blank" rel="noopener">Prometheus</a> · <a href="https://github.com/acooldood/Mjolnir" target="_blank" rel="noopener">Mjolnir (Apache-2.0)</a>.</p>
       </section>
       <footer>RAYS PROTECTOR <span>•</span> PURPLE EDITION</footer>
     </main>
@@ -71,5 +76,4 @@
   <script src="/app.js"></script>
   <script src="/intro.js" defer></script>
 </body>
-  </html>
-  
+</html>
