@@ -33,3 +33,11 @@ Environment variables:
 ## Notes
 
 Obfuscation increases source readability resistance; it cannot guarantee that code will never be recovered or that every script will behave identically after transformation. Test outputs in the intended Roblox Luau environment.
+
+
+## İki obfuscation motoru
+
+- Prometheus: mevcut LuaU dönüşüm seçeneği.
+- Mjolnir: ayrı, deneysel motor seçeneği; Docker imajı oluşturulurken resmi GitHub deposundan kurulur.
+
+Mjolnir kaynağı: https://github.com/acooldood/Mjolnir (Apache License 2.0; kaynak deposundaki LICENSE dosyası korunur). Mjolnir deposu Luau modu için uyumluluk uyarısı içerir; bu nedenle çıktıyı kullanmadan önce Roblox Studio/oyun ortamında test edin.
