@@ -18,7 +18,7 @@
     <aside class="sidebar" id="sidebar" aria-label="Ana menü">
       <div class="sidebar-label">WORKSPACE</div>
       <button class="nav-item active" type="button" data-view="home"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
-      <button class="nav-item" type="button" data-view="obfuscate"><span class="nav-icon">{ }</span><span>Obfuscate</span><span class="nav-tag">LUA</span></button>
+      <button class="nav-item" type="button" data-view="obfuscate"><span class="nav-icon">{ }</span><span>Obfuscate</span><span class="nav-tag">LUAU</span></button>
       <div class="sidebar-bottom"><div class="sidebar-orb"></div><strong>RAYS PROTECTOR</strong><span>Lua source workspace</span></div>
     </aside>
     <main class="content">
@@ -43,20 +43,27 @@
         </section>
       </section>
       <section class="view" id="obfuscateView">
-        <div class="page-heading"><span class="eyebrow">CODE TRANSFORMATION</span><h1>Lua <span>Obfuscate</span></h1><p>Lua kaynak kodunu mevcut RAYS obfuscate servisiyle dönüştür.</p></div>
+        <div class="page-heading"><span class="eyebrow">PROMETHEUS ENGINE • ROBLOX LUAU</span><h1>LuaU <span>Obfuscate</span></h1><p>.lua dosyanı yükle veya kodunu yapıştır; dönüştürülmüş dosyanı indir.</p></div>
         <section class="panel obf-panel">
-          <label class="field-label" for="obfSource">LUA SOURCE</label>
-          <textarea id="obfSource" class="code-area" placeholder="Lua kodunu buraya yapıştır..."></textarea>
-          <div class="obf-toolbar"><span class="helper-text">Maksimum kaynak boyutu: 1 MB</span><button id="obfRun" class="primary-button" type="button"><span>OBFUSCATE CODE</span><span class="button-arrow">✦</span></button></div>
+          <label class="field-label" for="obfSource">LUAU SOURCE (İSTEĞE BAĞLI)</label>
+          <textarea id="obfSource" class="code-area" placeholder="Roblox Luau kodunu buraya yapıştır veya aşağıdan .lua dosyası seç..."></textarea>
+          <div class="file-row"><label class="file-button" for="obfFile">.LUA DOSYASI SEÇ</label><input id="obfFile" type="file" accept=".lua,text/plain"><span id="obfFileName">Henüz .lua dosyası seçilmedi</span></div>
+          <label class="field-label" for="obfPreset">KORUMA PROFİLİ</label>
+          <select id="obfPreset" style="width:100%;padding:12px;margin:8px 0 16px;background:#100b1b;color:#fff;border:1px solid #49336a;border-radius:8px">
+            <option value="Medium">Medium — dengeli (önerilen)</option>
+            <option value="Strong">Strong — daha ağır dönüşüm</option>
+          </select>
+          <div class="obf-toolbar"><span class="helper-text">Yalnızca .lua • Maksimum 1 MB</span><button id="obfRun" class="primary-button" type="button"><span>OBFUSCATE CODE</span><span class="button-arrow">✦</span></button></div>
           <div id="obfStatus" role="status" aria-live="polite"></div>
           <section id="obfResult" class="result hidden">
             <div class="result-title"><h2>OUTPUT READY</h2><span class="success-dot">DONE</span></div>
             <div id="obfStats" class="stats-row"></div>
             <textarea id="obfOutput" readonly></textarea>
-            <div class="result-actions"><button id="obfCopy" class="secondary" type="button">ÇIKTIYI KOPYALA</button></div>
+            <div class="result-actions"><button id="obfCopy" class="secondary" type="button">ÇIKTIYI KOPYALA</button><button id="obfDownload" class="secondary" type="button">.LUA DOSYASINI İNDİR ↓</button></div>
           </section>
         </section>
-        <p class="notice">Not: Obfuscation kaynak kodunu okunması zor bir biçime dönüştürür; hatasız çalışma veya tam koruma garantisi vermez. Çıktıyı kullanmadan önce test et.</p>
+        <p class="notice">Strong profili daha fazla çalışma zamanı yükü oluşturabilir. Prometheus'un Roblox Luau desteği gelişmekte olduğundan çıktıyı kullanmadan önce Roblox ortamında test et. Obfuscation tam gizlilik veya kırılamaz koruma garantisi vermez.</p>
+        <p class="small">Obfuscation engine: <a href="https://github.com/prometheus-lua/Prometheus" target="_blank" rel="noopener">Prometheus by Elias Oelschner</a>.</p>
       </section>
       <footer>RAYS PROTECTOR <span>•</span> PURPLE EDITION</footer>
     </main>
@@ -64,5 +71,5 @@
   <script src="/app.js"></script>
   <script src="/intro.js" defer></script>
 </body>
-    </html>
-    
+  </html>
+  
