@@ -1,54 +1,70 @@
 <!doctype html>
 <html lang="tr">
 <head>
-  <link rel="stylesheet" href="/intro.css">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#020702">
+  <meta name="theme-color" content="#090611">
   <title>RAYS PROTECTOR</title>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/intro.css">
 </head>
 <body>
-  <div class="topbar">
-    <div class="menu-mark">☰</div>
-    <div class="top-name">RAYS PROTECTOR</div>
-    <span class="lock">🔒</span>
+  <header class="topbar">
+    <button class="menu-mark" id="menuToggle" type="button" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+    <div class="top-name">RAYS <span>PROTECTOR</span></div>
+    <div class="top-status"><i></i> SYSTEM ONLINE</div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Ana menü">
+      <div class="sidebar-label">WORKSPACE</div>
+      <button class="nav-item active" type="button" data-view="home"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
+      <button class="nav-item" type="button" data-view="obfuscate"><span class="nav-icon">{ }</span><span>Obfuscate</span><span class="nav-tag">LUA</span></button>
+      <div class="sidebar-bottom"><div class="sidebar-orb"></div><strong>RAYS PROTECTOR</strong><span>Lua source workspace</span></div>
+    </aside>
+    <main class="content">
+      <section class="view active" id="homeView">
+        <div class="hero-banner">
+          <img class="banner" src="/rays-banner.png" alt="RAYS PROTECTOR purple cyber banner">
+          <div class="hero-overlay"><span class="eyebrow">SECURE SOURCE WORKSPACE</span><h1>RAYS <span>PROTECTOR</span></h1><p>Lua kaynak dosyalarını yükle ve Loadstring bağlantını oluştur.</p></div>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">SOURCE HOSTING</span><h2>Upload your script</h2></div><span class="section-chip">01 / HOST</span></div>
+        <section class="panel">
+          <label class="admin-label" for="adminKey">YÖNETİCİ ANAHTARI</label>
+          <input id="adminKey" type="password" autocomplete="current-password" placeholder="Railway ADMIN_KEY değerini gir">
+          <label class="field-label" for="source">KAYNAK KODU</label>
+          <textarea id="source" placeholder="Lua kodunu buraya yapıştır..."></textarea>
+          <div class="file-row"><label class="file-button" for="scriptFile">DOSYA SEÇ</label><input id="scriptFile" type="file" accept=".lua,.txt,text/plain"><span id="fileName">Henüz dosya seçilmedi</span></div>
+          <button id="generate" class="primary-button" type="button"><span>GENERATE LOADSTRING</span><span class="button-arrow">↗</span></button>
+          <div id="status" role="status" aria-live="polite"></div>
+          <section id="result" class="result hidden">
+            <div class="result-title"><h2>LOADSTRING HAZIR</h2><span class="success-dot">READY</span></div>
+            <textarea id="output" readonly></textarea>
+            <div class="result-actions"><button id="copy" class="secondary" type="button">KOPYALA</button><a id="rawLink" class="secondary link-button" href="#" target="_blank" rel="noopener">RAW DOSYAYI AÇ ↗</a></div>
+            <p class="small">Bu bağlantıya sahip olan herkes dosya içeriğini görebilir. Gizli tutmak istiyorsan paylaşma.</p>
+          </section>
+        </section>
+      </section>
+      <section class="view" id="obfuscateView">
+        <div class="page-heading"><span class="eyebrow">CODE TRANSFORMATION</span><h1>Lua <span>Obfuscate</span></h1><p>Lua kaynak kodunu mevcut RAYS obfuscate servisiyle dönüştür.</p></div>
+        <section class="panel obf-panel">
+          <label class="field-label" for="obfSource">LUA SOURCE</label>
+          <textarea id="obfSource" class="code-area" placeholder="Lua kodunu buraya yapıştır..."></textarea>
+          <div class="obf-toolbar"><span class="helper-text">Maksimum kaynak boyutu: 1 MB</span><button id="obfRun" class="primary-button" type="button"><span>OBFUSCATE CODE</span><span class="button-arrow">✦</span></button></div>
+          <div id="obfStatus" role="status" aria-live="polite"></div>
+          <section id="obfResult" class="result hidden">
+            <div class="result-title"><h2>OUTPUT READY</h2><span class="success-dot">DONE</span></div>
+            <div id="obfStats" class="stats-row"></div>
+            <textarea id="obfOutput" readonly></textarea>
+            <div class="result-actions"><button id="obfCopy" class="secondary" type="button">ÇIKTIYI KOPYALA</button></div>
+          </section>
+        </section>
+        <p class="notice">Not: Obfuscation kaynak kodunu okunması zor bir biçime dönüştürür; hatasız çalışma veya tam koruma garantisi vermez. Çıktıyı kullanmadan önce test et.</p>
+      </section>
+      <footer>RAYS PROTECTOR <span>•</span> PURPLE EDITION</footer>
+    </main>
   </div>
-
-  <main class="panel">
-    <img class="banner" src="/rays-banner.png" alt="RAYS banner">
-    <h1>RAYS PROTECTOR <span>🔒</span></h1>
-    <p class="hint">Kendi Lua dosyanı yükle veya kodunu yapıştır.</p>
-
-    <label class="admin-label" for="adminKey">YÖNETİCİ ANAHTARI</label>
-    <input id="adminKey" type="password" autocomplete="current-password" placeholder="Railway ADMIN_KEY değerini gir">
-
-    <label class="sr-only" for="source">Lua script</label>
-    <textarea id="source" placeholder="Paste your Lua script here..."></textarea>
-
-    <div class="file-row">
-      <label class="file-button" for="scriptFile">DOSYA SEÇ</label>
-      <input id="scriptFile" type="file" accept=".lua,.txt,text/plain">
-      <span id="fileName">Henüz dosya seçilmedi</span>
-    </div>
-
-
-    <button id="generate">GENERATE LOADSTRING</button>
-    <div id="status" role="status" aria-live="polite"></div>
-
-    <section id="result" class="result hidden">
-      <h2>LOADSTRING HAZIR</h2>
-      <textarea id="output" readonly></textarea>
-      <div class="result-actions">
-        <button id="copy" class="secondary">KOPYALA</button>
-        <a id="rawLink" class="secondary link-button" href="#" target="_blank" rel="noopener">RAW DOSYAYI AÇ</a>
-      </div>
-      <p class="small">Bu bağlantıya sahip olan herkes dosya içeriğini görebilir. Gizli tutmak istiyorsan paylaşma.</p>
-    </section>
-    <footer>RAYS • GREEN EDITION</footer>
-  </main>
   <script src="/app.js"></script>
-<script src="/intro.js" defer></script>
+  <script src="/intro.js" defer></script>
 </body>
-
-</html>
+                                                                                                            </html>
+  
